@@ -1,0 +1,93 @@
+{
+  "name": "auto-pr-generator",
+  "displayName": "Auto PR Generator",
+  "description": "generate PR description with AI",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.108.1"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "auto-pr.generate",
+        "title": "Gerar Descrição (IA)",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "auto-pr.setBranch",
+        "title": "Definir Branch de Referência"
+      },
+      {
+        "command": "auto-pr.editTemplate",
+        "title": "Editar Template Padrão"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "auto-pr.configMenu",
+        "label": "Configurações Auto PR",
+        "icon": "$(chevron-down)"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "auto-pr.generate",
+          "group": "navigation@1"
+        },
+        {
+          "submenu": "auto-pr.configMenu",
+          "group": "navigation@2",
+          "icon": "$(chevron-down)"
+        }
+      ],
+      "auto-pr.configMenu": [
+        {
+          "command": "auto-pr.setBranch"
+        },
+        {
+          "command": "auto-pr.editTemplate"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Auto PR Config",
+      "properties": {
+        "autoPr.referenceBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Branch base para o diff."
+        },
+        "autoPr.fallbackTemplate": {
+          "type": "string",
+          "editPresentation": "multilineText",
+          "default": "## Resumo\n\n## Alterações\n- ...",
+          "description": "Template Markdown usado se não houver arquivo no repositório."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.108.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.52.0",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
